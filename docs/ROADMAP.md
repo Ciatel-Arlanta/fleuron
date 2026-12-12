@@ -34,7 +34,7 @@ Before the first release:
 - Settle naming. Decide whether `import *` exporting `card` and `step` risks clashes. The alternative is to recommend `#import "@preview/fleuron:0.1.0" as fl` and write `fl.card`.
 - Add per-component defaults via `setup(callout: (...), card: (...))`, as a stopgap until Typst ships custom elements.
 - Swap the glyph-based callout icons for real SVG icons (Lucide, ISC license), embedded with `image(bytes(...))`.
-- Add visual regression tests with tytanic, plus CI that compiles the examples on Typst 0.13, 0.14 and 0.15.
+- Add visual regression tests with tytanic, plus CI that compiles the examples on Typst 0.15 and each newer release.
 - Write docs pages for each component.
 - Publish: open a PR to typst/packages.
 

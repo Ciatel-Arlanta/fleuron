@@ -21,7 +21,7 @@ Docs and live previews of every component: **[fleuron.dev](https://fleuron.dev)*
 
 ## Install
 
-fleuron needs Typst 0.13 or newer. It isn't on Typst Universe yet (the listing is in review), so install it from this repo.
+fleuron needs Typst 0.15 or newer (typst.app is always current; check the CLI with `typst --version`). It isn't on Typst Universe yet (the listing is in review), so install it from this repo.
 
 ### In one project
 

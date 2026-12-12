@@ -24,7 +24,7 @@ Fleuron turns plain Typst into documents that read like a well-designed product 
 == Getting started
 
 #steps(
-  step("Install Typst")[Version 0.13 or newer, from #link("https://typst.app")[typst.app] or your package manager.],
+  step("Install Typst")[Version 0.15 or newer, from #link("https://typst.app")[typst.app] or your package manager.],
   step("Import fleuron")[Add `#import "fleuron/lib.typ": *` at the top of your file.],
   step("Apply a theme")[`#show: setup.with(theme: "zinc")` styles headings, tables, code and links.],
 )

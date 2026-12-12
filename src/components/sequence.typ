@@ -28,7 +28,7 @@
 ///
 /// ```typ
 /// #steps(
-///   step("Install")[`typst` 0.13 or newer.],
+///   step("Install")[`typst` 0.15 or newer.],
 ///   step("Import")[Add the import line.],
 /// )
 /// ```
