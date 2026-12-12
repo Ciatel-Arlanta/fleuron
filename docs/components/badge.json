@@ -1,0 +1,26 @@
+{
+  "group": "text",
+  "description": "A small inline label.",
+  "use": "Tagging status, versions or categories inside a sentence or table.",
+  "instead": [
+    {
+      "name": "callout",
+      "why": "when the label needs a sentence of explanation"
+    }
+  ],
+  "params": [
+    {
+      "name": "variant",
+      "type": "str",
+      "default": "\"default\"",
+      "description": "default, secondary, outline, info, success, warning, danger or accent."
+    },
+    {
+      "name": "body",
+      "type": "content",
+      "default": "",
+      "description": "The label."
+    }
+  ],
+  "name": "badge"
+}

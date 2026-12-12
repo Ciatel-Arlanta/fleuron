@@ -1,0 +1,26 @@
+{
+  "group": "code",
+  "description": "A unified diff with old and new line numbers.",
+  "use": "Showing exactly what changed in a file: migration guides, code reviews, RFCs.",
+  "instead": [
+    {
+      "name": "terminal",
+      "why": "for command output"
+    }
+  ],
+  "params": [
+    {
+      "name": "body",
+      "type": "str | raw",
+      "default": "",
+      "description": "Unified diff text: + added, - removed, @@ hunk headers."
+    },
+    {
+      "name": "file",
+      "type": "str | none",
+      "default": "none",
+      "description": "File name in the header, with +/- counts."
+    }
+  ],
+  "name": "diff"
+}

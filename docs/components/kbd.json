@@ -1,0 +1,26 @@
+{
+  "group": "text",
+  "description": "Keycaps for shortcuts: kbd for one key, keys for a chord.",
+  "use": "Documenting keyboard shortcuts in prose.",
+  "instead": [
+    {
+      "name": "raw",
+      "why": "`code` for commands you type rather than keys you press"
+    }
+  ],
+  "params": [
+    {
+      "name": "key",
+      "type": "str",
+      "default": "",
+      "description": "One key label (kbd)."
+    },
+    {
+      "name": "..keys",
+      "type": "str",
+      "default": "",
+      "description": "Several keys joined with + (keys)."
+    }
+  ],
+  "name": "kbd"
+}

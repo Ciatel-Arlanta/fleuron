@@ -1,0 +1,30 @@
+{
+  "group": "sequence",
+  "description": "Dated events on a vertical line.",
+  "use": "Histories, release notes at a glance, project milestones.",
+  "instead": [
+    {
+      "name": "steps",
+      "why": "for instructions"
+    },
+    {
+      "name": "gantt",
+      "why": "when durations matter"
+    }
+  ],
+  "params": [
+    {
+      "name": "..items",
+      "type": "event | content",
+      "default": "",
+      "description": "Each event: event(date)[body]."
+    },
+    {
+      "name": "color",
+      "type": "auto | color",
+      "default": "auto",
+      "description": "Marker colour; auto uses the theme's data colour."
+    }
+  ],
+  "name": "timeline"
+}

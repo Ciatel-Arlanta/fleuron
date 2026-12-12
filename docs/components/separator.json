@@ -1,0 +1,20 @@
+{
+  "group": "text",
+  "description": "A horizontal rule, optionally with a centred label.",
+  "use": "Marking a change of topic inside a section without a heading.",
+  "instead": [
+    {
+      "name": "heading",
+      "why": "when the new part deserves a title in the outline"
+    }
+  ],
+  "params": [
+    {
+      "name": "label",
+      "type": "str | none",
+      "default": "none",
+      "description": "Optional centred label."
+    }
+  ],
+  "name": "separator"
+}

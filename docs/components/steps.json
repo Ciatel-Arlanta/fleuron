@@ -1,0 +1,30 @@
+{
+  "group": "sequence",
+  "description": "A numbered procedure on a vertical rail.",
+  "use": "Installation guides and any task the reader follows in order.",
+  "instead": [
+    {
+      "name": "timeline",
+      "why": "for dated events"
+    },
+    {
+      "name": "enum",
+      "why": "for a short list without bodies"
+    }
+  ],
+  "params": [
+    {
+      "name": "..items",
+      "type": "step | content",
+      "default": "",
+      "description": "Each step: step(title)[body]."
+    },
+    {
+      "name": "gap",
+      "type": "length",
+      "default": "14pt",
+      "description": "Space between steps."
+    }
+  ],
+  "name": "steps"
+}

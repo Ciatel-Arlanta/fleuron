@@ -1,0 +1,66 @@
+{
+  "group": "charts",
+  "description": "Lines over time, labelled at their ends instead of with a legend.",
+  "use": "Showing a trend over time for one to three series.",
+  "instead": [
+    {
+      "name": "sparkline",
+      "why": "for a trend inline in a sentence"
+    },
+    {
+      "name": "column-chart",
+      "why": "for a few discrete periods"
+    }
+  ],
+  "params": [
+    {
+      "name": "series",
+      "type": "array | dictionary",
+      "default": "",
+      "description": "One array of values, or name \u2192 values for several series."
+    },
+    {
+      "name": "labels",
+      "type": "array | none",
+      "default": "none",
+      "description": "X-axis labels."
+    },
+    {
+      "name": "unit",
+      "type": "str",
+      "default": "\"\"",
+      "description": "Suffix for end labels."
+    },
+    {
+      "name": "zero",
+      "type": "bool",
+      "default": "false",
+      "description": "Force the y axis to include 0."
+    },
+    {
+      "name": "height",
+      "type": "length",
+      "default": "130pt",
+      "description": "Plot height."
+    },
+    {
+      "name": "title",
+      "type": "content | none",
+      "default": "none",
+      "description": "Figure title (lowercased in the editorial look)."
+    },
+    {
+      "name": "note",
+      "type": "content | none",
+      "default": "none",
+      "description": "Muted text opposite the title, e.g. units."
+    },
+    {
+      "name": "frame",
+      "type": "bool",
+      "default": "true",
+      "description": "Draw the card / dashed frame."
+    }
+  ],
+  "name": "line-chart"
+}

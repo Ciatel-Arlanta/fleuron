@@ -1,0 +1,26 @@
+{
+  "group": "sequence",
+  "description": "A command-line session. Lines starting with $ are commands.",
+  "use": "Showing commands and their output together.",
+  "instead": [
+    {
+      "name": "raw block",
+      "why": "for source code that isn't a shell session"
+    }
+  ],
+  "params": [
+    {
+      "name": "title",
+      "type": "str",
+      "default": "\"terminal\"",
+      "description": "Window title."
+    },
+    {
+      "name": "body",
+      "type": "str | raw",
+      "default": "",
+      "description": "The session text."
+    }
+  ],
+  "name": "terminal"
+}

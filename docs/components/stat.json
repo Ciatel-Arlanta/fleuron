@@ -1,0 +1,56 @@
+{
+  "group": "data",
+  "description": "A KPI tile: label, big value, optional change and sparkline.",
+  "use": "Headline numbers at the top of a report, usually three in a card-grid.",
+  "instead": [
+    {
+      "name": "bar-chart",
+      "why": "to compare many values"
+    }
+  ],
+  "params": [
+    {
+      "name": "label",
+      "type": "content",
+      "default": "",
+      "description": "What is measured."
+    },
+    {
+      "name": "value",
+      "type": "content",
+      "default": "",
+      "description": "The number, formatted."
+    },
+    {
+      "name": "delta",
+      "type": "number | none",
+      "default": "none",
+      "description": "Change; positive is good unless invert."
+    },
+    {
+      "name": "unit",
+      "type": "str",
+      "default": "\"%\"",
+      "description": "Unit for delta."
+    },
+    {
+      "name": "invert",
+      "type": "bool",
+      "default": "false",
+      "description": "Treat decreases as good."
+    },
+    {
+      "name": "trend",
+      "type": "array | none",
+      "default": "none",
+      "description": "Values for the sparkline."
+    },
+    {
+      "name": "caption",
+      "type": "content | none",
+      "default": "none",
+      "description": "Muted note after the delta."
+    }
+  ],
+  "name": "stat"
+}

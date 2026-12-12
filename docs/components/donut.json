@@ -1,0 +1,66 @@
+{
+  "group": "charts",
+  "description": "Parts of a whole as a ring, with a legend of values and shares.",
+  "use": "Showing how 3 to 5 parts make up a whole, when the total matters too.",
+  "instead": [
+    {
+      "name": "waffle",
+      "why": "to make one share feel concrete"
+    },
+    {
+      "name": "stack-bar",
+      "why": "to compare the mix across rows"
+    }
+  ],
+  "params": [
+    {
+      "name": "data",
+      "type": "array",
+      "default": "",
+      "description": "(label, value) pairs."
+    },
+    {
+      "name": "hole",
+      "type": "auto | content",
+      "default": "auto",
+      "description": "Content in the centre; auto shows the total."
+    },
+    {
+      "name": "unit",
+      "type": "str",
+      "default": "\"\"",
+      "description": "Suffix for values."
+    },
+    {
+      "name": "size",
+      "type": "length",
+      "default": "92pt",
+      "description": "Ring diameter."
+    },
+    {
+      "name": "thickness",
+      "type": "length",
+      "default": "16pt",
+      "description": "Ring width."
+    },
+    {
+      "name": "title",
+      "type": "content | none",
+      "default": "none",
+      "description": "Figure title (lowercased in the editorial look)."
+    },
+    {
+      "name": "note",
+      "type": "content | none",
+      "default": "none",
+      "description": "Muted text opposite the title, e.g. units."
+    },
+    {
+      "name": "frame",
+      "type": "bool",
+      "default": "true",
+      "description": "Draw the card / dashed frame."
+    }
+  ],
+  "name": "donut"
+}

@@ -1,0 +1,36 @@
+{
+  "group": "text",
+  "description": "An aside for a note, tip or warning.",
+  "use": "A reader must not miss something: a caveat, a prerequisite, a destructive step.",
+  "instead": [
+    {
+      "name": "badge",
+      "why": "to label one word inline"
+    },
+    {
+      "name": "card",
+      "why": "for content that isn't a warning or tip"
+    }
+  ],
+  "params": [
+    {
+      "name": "kind",
+      "type": "str",
+      "default": "\"note\"",
+      "description": "note, tip, important, warning or caution."
+    },
+    {
+      "name": "title",
+      "type": "auto | content | none",
+      "default": "auto",
+      "description": "Heading; auto uses the kind's name."
+    },
+    {
+      "name": "body",
+      "type": "content",
+      "default": "",
+      "description": "The callout text."
+    }
+  ],
+  "name": "callout"
+}

@@ -1,0 +1,48 @@
+{
+  "group": "data",
+  "description": "Horizontal bars with labels and values.",
+  "use": "Ranking a handful of categories by one value.",
+  "instead": [
+    {
+      "name": "meter",
+      "why": "for one value against a maximum"
+    },
+    {
+      "name": "compare",
+      "why": "for yes/no features"
+    }
+  ],
+  "params": [
+    {
+      "name": "data",
+      "type": "array",
+      "default": "",
+      "description": "(label, value) pairs."
+    },
+    {
+      "name": "max",
+      "type": "auto | number",
+      "default": "auto",
+      "description": "Scale maximum."
+    },
+    {
+      "name": "unit",
+      "type": "str",
+      "default": "\"\"",
+      "description": "Suffix for values."
+    },
+    {
+      "name": "color",
+      "type": "auto | color",
+      "default": "auto",
+      "description": "Bar colour."
+    },
+    {
+      "name": "height",
+      "type": "length",
+      "default": "7pt",
+      "description": "Bar thickness."
+    }
+  ],
+  "name": "bar-chart"
+}

@@ -1,0 +1,44 @@
+{
+  "group": "charts",
+  "description": "Centred bars for ordered stages, with step-to-step conversion.",
+  "use": "Showing drop-off through ordered stages.",
+  "instead": [
+    {
+      "name": "bar-chart",
+      "why": "when the stages aren't sequential"
+    }
+  ],
+  "params": [
+    {
+      "name": "data",
+      "type": "array",
+      "default": "",
+      "description": "(stage, count) pairs, largest first."
+    },
+    {
+      "name": "height",
+      "type": "length",
+      "default": "18pt",
+      "description": "Bar thickness."
+    },
+    {
+      "name": "title",
+      "type": "content | none",
+      "default": "none",
+      "description": "Figure title (lowercased in the editorial look)."
+    },
+    {
+      "name": "note",
+      "type": "content | none",
+      "default": "none",
+      "description": "Muted text opposite the title, e.g. units."
+    },
+    {
+      "name": "frame",
+      "type": "bool",
+      "default": "true",
+      "description": "Draw the card / dashed frame."
+    }
+  ],
+  "name": "funnel"
+}

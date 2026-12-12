@@ -1,0 +1,44 @@
+{
+  "group": "data",
+  "description": "A tiny inline line chart.",
+  "use": "Showing a trend's shape next to a number, in a sentence or table cell.",
+  "instead": [
+    {
+      "name": "stat",
+      "why": "when the number needs a frame and label"
+    }
+  ],
+  "params": [
+    {
+      "name": "values",
+      "type": "array",
+      "default": "",
+      "description": "Numbers to plot."
+    },
+    {
+      "name": "width",
+      "type": "length",
+      "default": "60pt",
+      "description": "Width."
+    },
+    {
+      "name": "height",
+      "type": "length",
+      "default": "16pt",
+      "description": "Height."
+    },
+    {
+      "name": "color",
+      "type": "auto | color",
+      "default": "auto",
+      "description": "Line colour."
+    },
+    {
+      "name": "fill",
+      "type": "bool",
+      "default": "true",
+      "description": "Shade under the line."
+    }
+  ],
+  "name": "sparkline"
+}

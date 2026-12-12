@@ -1,0 +1,54 @@
+{
+  "group": "charts",
+  "description": "A 10\u00d710 grid of squares where each square is one percent.",
+  "use": "Making a percentage feel concrete: \"38 in every 100\" reads faster than a pie slice.",
+  "instead": [
+    {
+      "name": "donut",
+      "why": "when exact values matter more than feel"
+    },
+    {
+      "name": "meter",
+      "why": "for one value against a target"
+    }
+  ],
+  "params": [
+    {
+      "name": "data",
+      "type": "array",
+      "default": "",
+      "description": "(label, count) pairs out of total."
+    },
+    {
+      "name": "total",
+      "type": "number",
+      "default": "100",
+      "description": "What the counts are out of."
+    },
+    {
+      "name": "cell",
+      "type": "length",
+      "default": "9pt",
+      "description": "Square size."
+    },
+    {
+      "name": "title",
+      "type": "content | none",
+      "default": "none",
+      "description": "Figure title (lowercased in the editorial look)."
+    },
+    {
+      "name": "note",
+      "type": "content | none",
+      "default": "none",
+      "description": "Muted text opposite the title, e.g. units."
+    },
+    {
+      "name": "frame",
+      "type": "bool",
+      "default": "true",
+      "description": "Draw the card / dashed frame."
+    }
+  ],
+  "name": "waffle"
+}

@@ -1,0 +1,26 @@
+{
+  "group": "data",
+  "description": "A feature comparison table with checks and dashes.",
+  "use": "Comparing a few options across features.",
+  "instead": [
+    {
+      "name": "table",
+      "why": "when cells are mostly free text"
+    }
+  ],
+  "params": [
+    {
+      "name": "columns",
+      "type": "array",
+      "default": "",
+      "description": "Column headers."
+    },
+    {
+      "name": "..rows",
+      "type": "array",
+      "default": "",
+      "description": "(feature, ..cells); true = check, false = dash, else content."
+    }
+  ],
+  "name": "compare"
+}

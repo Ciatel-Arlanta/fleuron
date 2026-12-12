@@ -1,0 +1,48 @@
+{
+  "group": "surfaces",
+  "description": "A bordered surface with an optional header and footer, plus a grid to lay cards out.",
+  "use": "Grouping a small, self-contained unit: a plan, a person, a summary.",
+  "instead": [
+    {
+      "name": "callout",
+      "why": "for asides"
+    },
+    {
+      "name": "stat",
+      "why": "for a single number"
+    }
+  ],
+  "params": [
+    {
+      "name": "title",
+      "type": "content | none",
+      "default": "none",
+      "description": "Card heading."
+    },
+    {
+      "name": "description",
+      "type": "content | none",
+      "default": "none",
+      "description": "Muted line under the title."
+    },
+    {
+      "name": "footer",
+      "type": "content | none",
+      "default": "none",
+      "description": "Footer strip."
+    },
+    {
+      "name": "body",
+      "type": "content",
+      "default": "",
+      "description": "Card content."
+    },
+    {
+      "name": "card-grid(columns)",
+      "type": "int",
+      "default": "2",
+      "description": "Number of columns for card-grid."
+    }
+  ],
+  "name": "card"
+}

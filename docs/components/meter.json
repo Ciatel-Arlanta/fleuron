@@ -1,0 +1,38 @@
+{
+  "group": "data",
+  "description": "Progress toward a target.",
+  "use": "Quotas, completion, capacity.",
+  "instead": [
+    {
+      "name": "bar-chart",
+      "why": "to compare several values"
+    }
+  ],
+  "params": [
+    {
+      "name": "value",
+      "type": "number",
+      "default": "",
+      "description": "Current value."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": "1",
+      "description": "Target."
+    },
+    {
+      "name": "label",
+      "type": "content | none",
+      "default": "none",
+      "description": "Label; shows a percentage when set."
+    },
+    {
+      "name": "color",
+      "type": "auto | color",
+      "default": "auto",
+      "description": "Fill colour."
+    }
+  ],
+  "name": "meter"
+}

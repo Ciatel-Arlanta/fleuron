@@ -1,0 +1,44 @@
+{
+  "group": "code",
+  "description": "One HTTP route: method, path with {params}, description, parameters and a response.",
+  "use": "API reference pages.",
+  "instead": [
+    {
+      "name": "compare",
+      "why": "to compare endpoints side by side"
+    }
+  ],
+  "params": [
+    {
+      "name": "method",
+      "type": "str",
+      "default": "",
+      "description": "GET, POST, PUT, PATCH or DELETE."
+    },
+    {
+      "name": "path",
+      "type": "str",
+      "default": "",
+      "description": "Route; {params} are highlighted."
+    },
+    {
+      "name": "body",
+      "type": "content",
+      "default": "",
+      "description": "Description."
+    },
+    {
+      "name": "params",
+      "type": "array",
+      "default": "()",
+      "description": "(name, type, description) triples."
+    },
+    {
+      "name": "response",
+      "type": "str | raw | none",
+      "default": "none",
+      "description": "Example response."
+    }
+  ],
+  "name": "endpoint"
+}

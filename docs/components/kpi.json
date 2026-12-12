@@ -1,0 +1,20 @@
+{
+  "group": "data",
+  "description": "A row of headline numbers, each with a change and a sparkline, between two hairlines.",
+  "use": "A row of headline numbers with trends, lighter than a grid of stat cards.",
+  "instead": [
+    {
+      "name": "stat",
+      "why": "for framed tiles with captions"
+    }
+  ],
+  "params": [
+    {
+      "name": "..items",
+      "type": "array",
+      "default": "",
+      "description": "(label, value, trend) or (label, value, trend, delta) per number; a delta starting with - renders red."
+    }
+  ],
+  "name": "kpi"
+}
