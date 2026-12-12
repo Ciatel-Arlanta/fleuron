@@ -118,6 +118,11 @@
 // inline-code styling (the grey pill) does not wrap every line.
 #let bare-raw = state("fleuron-bare-raw", false)
 
+// card-grid sets this to the tallest tile in the current row, so card and stat
+// tiles in one row share a height. `none` everywhere else.
+#let cell-height = state("fleuron-cell-height", none)
+#let fill-height() = { let h = cell-height.get(); if h == none { auto } else { h } }
+
 /// Render `body` with setup's raw styling switched off.
 #let without-raw-style(body) = { bare-raw.update(true); body; bare-raw.update(false) }
 

@@ -1,4 +1,4 @@
-#import "../theme.typ": theme-state, tint
+#import "../theme.typ": theme-state, tint, fill-height
 #import "../look.typ": is-editorial, ink, label as _label
 
 #let _fmt(v, unit) = {
@@ -31,7 +31,7 @@
 #let stat(label, value, delta: none, unit: "%", invert: false, trend: none, caption: none) = context {
   let t = theme-state.get()
   let ed = is-editorial(t)
-  block(width: 100%, breakable: false, fill: t.card, stroke: (paint: t.border, thickness: 0.6pt, dash: if ed { (3pt, 2pt) } else { none }), radius: t.radius * 1.5, inset: 14pt, {
+  block(width: 100%, height: fill-height(), breakable: false, fill: t.card, stroke: (paint: t.border, thickness: 0.6pt, dash: if ed { (3pt, 2pt) } else { none }), radius: t.radius * 1.5, inset: 14pt, {
     _label(t, label, size: 0.82em)
     v(0.45em, weak: true)
     // The sparkline takes whatever width the value leaves (max 60pt), so
