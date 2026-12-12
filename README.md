@@ -4,7 +4,7 @@ Components for [Typst](https://typst.app) documents: charts, code figures, callo
 
 A *fleuron* (❦) is the printer's flower, the ornament typesetters have used to decorate pages for 500 years.
 
-Docs and live previews of every component: **[fleuron.dev](https://fleuron.dev)**.
+Docs and live previews of every component: **[fleuron.achintyakj.tech](https://fleuron.achintyakj.tech)**.
 
 ```typ
 #import "fleuron/lib.typ": *
