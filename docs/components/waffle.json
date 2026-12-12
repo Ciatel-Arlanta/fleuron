@@ -1,6 +1,6 @@
 {
   "group": "charts",
-  "description": "A 10\u00d710 grid of squares where each square is one percent.",
+  "description": "A 10×10 grid of squares where each square is one percent.",
   "use": "Making a percentage feel concrete: \"38 in every 100\" reads faster than a pie slice.",
   "instead": [
     {
@@ -30,6 +30,18 @@
       "type": "length",
       "default": "9pt",
       "description": "Square size."
+    },
+    {
+      "name": "cols",
+      "type": "int",
+      "default": "10",
+      "description": "Cells per row."
+    },
+    {
+      "name": "gap",
+      "type": "length",
+      "default": "2pt",
+      "description": "Space between cells."
     },
     {
       "name": "title",

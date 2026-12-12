@@ -36,7 +36,7 @@
     text(font: t.mono, size: 0.8em, key))
 }
 
-#let keys(..ks) = ks.pos().map(kbd).join(text(size: 0.8em, fill: luma(140), " + "))
+#let keys(..ks) = context ks.pos().map(kbd).join(text(size: 0.8em, fill: theme-state.get().muted-foreground, " + "))
 
 /// A horizontal rule, optionally with a centred label.
 #let separator(label: none) = context {

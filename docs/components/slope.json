@@ -44,6 +44,12 @@
       "description": "Suffix for values."
     },
     {
+      "name": "height",
+      "type": "length",
+      "default": "120pt",
+      "description": "Chart height."
+    },
+    {
       "name": "title",
       "type": "content | none",
       "default": "none",

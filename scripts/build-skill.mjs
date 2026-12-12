@@ -51,7 +51,7 @@ fleuron ${version} is a Typst component library: ${components.length} components
 
 Some components take children built by a helper function. These helpers are exported too:
 
-- \`card-grid(columns: 2, ..cards)\` (columns default 2) lays out \`card\`, \`stat\` or \`kpi\` tiles.
+- \`card-grid(columns: 2, ..cards)\` (columns default 2) lays out \`card\` or \`stat\` tiles, and tiles in one row share a height. \`kpi\` is not a tile: it is a full-width row on its own.
 - \`steps(step("Title")[body], ...)\` takes one \`step\` per item.
 - \`timeline(event("Mar 2026")[body], ...)\` takes one \`event\` per item: a date, then the body.
 - \`keys("Ctrl", "Shift", "P")\` is a chord of \`kbd\` keys.
@@ -89,7 +89,7 @@ Parameters and a working example for every component: [references/components.md]
 ## Rules that keep documents looking right
 
 - **Pass values already formatted.** \`stat("Revenue", "$1.2M", delta: 8.2)\`, not \`stat("Revenue", 1200000)\`. The number goes in \`delta\`, and \`unit\` only labels it.
-- **Group KPI tiles** in \`card-grid(columns: 3, ...)\`. Three or four across reads best.
+- **Group \`stat\` tiles** in \`card-grid(columns: 3, ...)\`. Three or four across reads best.
 - **Use the theme.** Don't hard-code colours on components. If a colour is wrong, override the theme token.
 - **Keep labels short.** Editorial themes lowercase labels and titles on their own. Don't fight that with \`upper()\`.
 - **Charts take plain arrays** of numbers, or \`(label, value)\` pairs where the example shows them. Copy the example's data shape.

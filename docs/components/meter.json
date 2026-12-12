@@ -32,6 +32,12 @@
       "type": "auto | color",
       "default": "auto",
       "description": "Fill colour."
+    },
+    {
+      "name": "height",
+      "type": "length",
+      "default": "6pt",
+      "description": "Bar thickness."
     }
   ],
   "name": "meter"

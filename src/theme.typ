@@ -87,6 +87,7 @@
     font: mono,
     mono: mono,
     .._semantic,
+    accent: rgb("#e8590c"),  // one accent, like ink: "important" and accent badges match the charts
   ),
   ink: (
     name: "ink",

@@ -78,6 +78,8 @@
   let t = theme-state.get()
   let ed = is-editorial(t)
   let lines = _src(body).trim("\n").split("\n")
+  // File headers (`diff`, `---`, `+++`) aren't edits: drop them before counting.
+  let lines = lines.filter(l => not (l.starts-with("+++") or l.starts-with("---") or l.starts-with("diff ") or l.starts-with("index ")))
   let added = lines.filter(l => l.starts-with("+")).len()
   let removed = lines.filter(l => l.starts-with("-")).len()
   let (o, n) = (1, 1)
@@ -161,12 +163,14 @@
 }
 
 /// A KPI row: several big numbers with a sparkline each, on one hairline.
-/// Items: (label, value, trend) arrays, or dictionaries with a `delta` key.
+/// Items: (label, value, trend) arrays, with an optional fourth `delta` string.
 #let kpi(..items) = context {
   let t = theme-state.get()
   let ed = is-editorial(t)
   let items = items.pos()
   let spark(vals) = layout(size => {
+    need(vals, "kpi trend")
+    let vals = two-plus(vals)
     let w = size.width
     let h = 18pt
     let lo = calc.min(..vals)

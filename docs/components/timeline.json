@@ -24,6 +24,12 @@
       "type": "auto | color",
       "default": "auto",
       "description": "Marker colour; auto uses the theme's data colour."
+    },
+    {
+      "name": "gap",
+      "type": "length",
+      "default": "14pt",
+      "description": "Space between events."
     }
   ],
   "name": "timeline"

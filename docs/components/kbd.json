@@ -14,12 +14,6 @@
       "type": "str",
       "default": "",
       "description": "One key label (kbd)."
-    },
-    {
-      "name": "..keys",
-      "type": "str",
-      "default": "",
-      "description": "Several keys joined with + (keys)."
     }
   ],
   "name": "kbd"

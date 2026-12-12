@@ -20,6 +20,12 @@
       "type": "str | none",
       "default": "none",
       "description": "File name in the header, with +/- counts."
+    },
+    {
+      "name": "frame",
+      "type": "bool",
+      "default": "true",
+      "description": "Draw the bordered frame."
     }
   ],
   "name": "diff"

@@ -1,5 +1,5 @@
 #import "../theme.typ": theme-state, tint, fill-height
-#import "../look.typ": is-editorial, ink, label as _label
+#import "../look.typ": is-editorial, ink, label as _label, nz, need, two-plus
 
 #let _fmt(v, unit) = {
   let s = if type(v) == float and calc.fract(v) != 0 { str(calc.round(v, digits: 1)) } else { str(v) }
@@ -10,6 +10,8 @@
 #let sparkline(values, width: 60pt, height: 16pt, color: auto, fill: true) = context {
   let t = theme-state.get()
   let c = if color == auto { ink(t) } else { color }
+  need(values, "sparkline")
+  let values = two-plus(values)
   let lo = calc.min(..values)
   let hi = calc.max(..values)
   let span = if hi == lo { 1 } else { hi - lo }
@@ -60,7 +62,8 @@
   let t = theme-state.get()
   let c = if color == auto { ink(t) } else { color }
   let r = if is-editorial(t) { 0pt } else { height / 2 }
-  let m = if max == auto { calc.max(..data.map(d => d.at(1))) } else { max }
+  need(data, "bar-chart")
+  let m = nz(if max == auto { calc.max(..data.map(d => d.at(1))) } else { max })
   grid(
     columns: (auto, 1fr, auto), column-gutter: 10pt, row-gutter: 8pt, align: (left + horizon, left + horizon, right + horizon),
     ..data.map(((label, v)) => (
@@ -77,7 +80,7 @@
   let t = theme-state.get()
   let c = if color == auto { ink(t) } else { color }
   let rad = if is-editorial(t) { 0pt } else { height / 2 }
-  let r = calc.clamp(value / max, 0, 1)
+  let r = if max == 0 { 0 } else { calc.clamp(value / max, 0, 1) }
   block(width: 100%, {
     if label != none {
       grid(columns: (1fr, auto), text(size: 0.88em, label), text(size: 0.88em, weight: 600, font: t.mono, str(calc.round(r * 100)) + "%"))

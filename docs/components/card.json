@@ -32,16 +32,16 @@
       "description": "Footer strip."
     },
     {
+      "name": "width",
+      "type": "relative",
+      "default": "100%",
+      "description": "Card width."
+    },
+    {
       "name": "body",
       "type": "content",
       "default": "",
       "description": "Card content."
-    },
-    {
-      "name": "card-grid(columns)",
-      "type": "int",
-      "default": "2",
-      "description": "Number of columns for card-grid."
     }
   ],
   "name": "card"

@@ -16,6 +16,7 @@ A GitHub-style contribution grid, one square per day.
 |---|---|---|---|
 | `values` | array | required | Daily counts, oldest first, filled column by column (Mon..Sun). |
 | `months` | array \| none | `none` | (week index, label) pairs for the top axis. |
+| `gap` | length | `2pt` | Space between cells. |
 | `levels` | int | `4` | Number of shades. |
 | `max-cell` | length | `11pt` | Largest square size; cells shrink to fit. |
 | `title` | content \| none | `none` | Figure title (lowercased in the editorial look). |
@@ -103,8 +104,8 @@ A bordered surface with an optional header and footer, plus a grid to lay cards 
 | `title` | content \| none | `none` | Card heading. |
 | `description` | content \| none | `none` | Muted line under the title. |
 | `footer` | content \| none | `none` | Footer strip. |
+| `width` | relative | `100%` | Card width. |
 | `body` | content | required | Card content. |
-| `card-grid(columns)` | int | `2` | Number of columns for card-grid. |
 
 ```typ
 #card-grid(
@@ -176,6 +177,7 @@ A unified diff with old and new line numbers.
 |---|---|---|---|
 | `body` | str \| raw | required | Unified diff text: + added, - removed, @@ hunk headers. |
 | `file` | str \| none | `none` | File name in the header, with +/- counts. |
+| `frame` | bool | `true` | Draw the bordered frame. |
 
 ```typ
 #diff(file: "report.typ", ```
@@ -331,7 +333,6 @@ Keycaps for shortcuts: kbd for one key, keys for a chord.
 | Parameter | Type | Default | Meaning |
 |---|---|---|---|
 | `key` | str | required | One key label (kbd). |
-| `..keys` | str | required | Several keys joined with + (keys). |
 
 ```typ
 Press #keys("Ctrl", "Shift", "P") to open the command palette, then #kbd("Enter").
@@ -398,6 +399,7 @@ Progress toward a target.
 | `max` | number | `1` | Target. |
 | `label` | content \| none | `none` | Label; shows a percentage when set. |
 | `color` | auto \| color | `auto` | Fill colour. |
+| `height` | length | `6pt` | Bar thickness. |
 
 ```typ
 #meter(0.72, label: "Docs written")
@@ -438,6 +440,7 @@ Two columns of values joined by lines.
 | `to` | str | `"After"` | Right axis label. |
 | `highlight` | str \| none | `none` | Label to emphasise; others turn grey. |
 | `unit` | str | `""` | Suffix for values. |
+| `height` | length | `120pt` | Chart height. |
 | `title` | content \| none | `none` | Figure title (lowercased in the editorial look). |
 | `note` | content \| none | `none` | Muted text opposite the title, e.g. units. |
 | `frame` | bool | `true` | Draw the card / dashed frame. |
@@ -540,7 +543,7 @@ A numbered procedure on a vertical rail.
 ```typ
 #steps(
   step("Install Typst")[Version 0.13 or newer.],
-  step("Import the package")[Add `#import "@preview/fleuron:0.1.0": *`.],
+  step("Import fleuron")[Add `#import "fleuron/lib.typ": *`.],
   step("Apply a theme")[`#show: setup.with(theme: "zinc")`.],
 )
 ```
@@ -579,6 +582,7 @@ Dated events on a vertical line.
 |---|---|---|---|
 | `..items` | event \| content | required | Each event: event(date)[body]. |
 | `color` | auto \| color | `auto` | Marker colour; auto uses the theme's data colour. |
+| `gap` | length | `14pt` | Space between events. |
 
 ```typ
 #timeline(
@@ -655,6 +659,8 @@ A 10×10 grid of squares where each square is one percent.
 | `data` | array | required | (label, count) pairs out of total. |
 | `total` | number | `100` | What the counts are out of. |
 | `cell` | length | `9pt` | Square size. |
+| `cols` | int | `10` | Cells per row. |
+| `gap` | length | `2pt` | Space between cells. |
 | `title` | content \| none | `none` | Figure title (lowercased in the editorial look). |
 | `note` | content \| none | `none` | Muted text opposite the title, e.g. units. |
 | `frame` | bool | `true` | Draw the card / dashed frame. |

@@ -11,7 +11,8 @@
   let t = theme-state.get()
   let ed = is-editorial(t)
   let c = ink(t)
-  let m = _max(data.map(d => d.at(1)))
+  need(data, "column-chart")
+  let m = nz(_max(data.map(d => d.at(1))))
   let hi-i = if type(highlight) == str { data.position(d => d.at(0) == highlight) } else { highlight }
   panel(t, title: title, note: note, frame: frame, {
     let bars = data.enumerate().map(((i, (l, v))) => {
@@ -35,7 +36,10 @@
 #let line-chart(series, labels: none, title: none, note: none, unit: "", height: 130pt, zero: false, frame: true) = context {
   let t = theme-state.get()
   let ed = is-editorial(t)
-  let series = if type(series) == array { (none: series) } else { series }
+  // A bare array is one unnamed series, keyed "" (no end label).
+  let series = if type(series) == array { ("": series) } else { series }
+  need(series.values(), "line-chart")
+  let series = series.keys().zip(series.values().map(v => { need(v, "line-chart"); two-plus(v) })).to-dict()
   let names = series.keys()
   let colors = if names.len() == 1 { (ink(t),) } else {
     (ink(t),) + range(1, names.len()).map(i => tint(t, t.foreground, amount: (55%, 35%, 22%).at(calc.min(i - 1, 2))))
@@ -45,7 +49,7 @@
   let n = series.values().first().len()
   panel(t, title: title, note: note, frame: frame, layout(size => {
     let gut = 30pt
-    let rpad = if names.first() == none { 6pt } else { 58pt }
+    let rpad = if names.first() == "" { 6pt } else { 58pt }
     let w = size.width - gut - rpad
     let h = height
     let x(i) = gut + w * i / (n - 1)
@@ -75,7 +79,7 @@
           curve.move(pts.first()), ..pts.slice(1).map(p => curve.line(p))))
         let (lx, ly) = pts.last()
         place(dx: lx - 2.5pt, dy: ly - 2.5pt, circle(radius: 2.5pt, fill: c, stroke: 1pt + t.background))
-        if name != none {
+        if name != "" {
           place(dx: lx + 6pt, dy: ly - 0.45em, text(size: 0.72em, fill: if k == 0 { c } else { t.muted-foreground },
             weight: if k == 0 { 650 } else { 400 }, font: if ed { t.mono } else { t.font }, name + " " + fmt(vals.last()) + unit))
         }
@@ -96,7 +100,9 @@
 /// A donut with a legend. `data`: array of (label, value). `hole`: content in the hole.
 #let donut(data, title: none, note: none, hole: auto, size: 92pt, thickness: 16pt, unit: "", frame: true) = context {
   let t = theme-state.get()
-  let total = data.map(d => d.at(1)).sum()
+  need(data, "donut")
+  let sum = data.map(d => d.at(1)).sum()
+  let total = nz(sum)
   let colors = ramp(t, data.len())
   let r = size / 2
   let ri = r - thickness
@@ -111,7 +117,7 @@
         a += sweep
       }
       place(center + horizon, {
-        let c = if hole == auto { fmt(total) + unit } else { hole }
+        let c = if hole == auto { fmt(sum) + unit } else { hole }
         align(center, text(weight: 700, size: 1.15em, font: if is-editorial(t) { t.mono } else { t.font }, c))
       })
     }),
@@ -130,6 +136,7 @@
 #let waffle(data, total: 100, title: none, note: none, cols: 10, cell: 9pt, gap: 2pt, frame: true) = context {
   let t = theme-state.get()
   let ed = is-editorial(t)
+  let total = nz(total)
   let colors = ramp(t, data.len())
   let owner = ()
   for (i, (l, v)) in data.enumerate() { owner += (i,) * int(calc.round(v * 100 / total)) }
@@ -157,6 +164,7 @@
   let ed = is-editorial(t)
   let c = ink(t)
   let flat = values.flatten()
+  need(flat, "heatmap")
   let lo = calc.min(..flat)
   let hi = calc.max(..flat)
   panel(t, title: title, note: note, frame: frame, grid(columns: (auto,) + (1fr,) * cols.len(), gutter: 2pt, align: center + horizon,
@@ -181,6 +189,7 @@
   let t = theme-state.get()
   let ed = is-editorial(t)
   let c = ink(t)
+  need(values, "activity")
   let hi = calc.max(..values, 1)
   let level-fill(lv) = if lv == 0 { t.muted } else { tint(t, c, amount: 100% * lv / levels) }
   let shade(v) = level-fill(if v == 0 { 0 } else { calc.min(levels, calc.ceil(levels * v / hi)) })
@@ -212,7 +221,8 @@
   let t = theme-state.get()
   let ed = is-editorial(t)
   let c = ink(t)
-  let first = data.first().at(1)
+  need(data, "funnel")
+  let first = nz(data.first().at(1))
   panel(t, title: title, note: note, frame: frame, grid(columns: (auto, 1fr, auto, auto), column-gutter: 12pt, row-gutter: 3pt, align: (left + horizon, center + horizon, right + horizon, right + horizon),
     ..data.enumerate().map(((i, (l, v))) => (
       text(size: 0.86em, l),
@@ -220,8 +230,10 @@
         fill: tint(t, c, amount: 100% - 16% * i)),
       num-text(t, fmt(v), size: 0.8em),
       if i == 0 { label(t, "100%", size: 0.76em) } else {
-        let p = 100 * v / data.at(i - 1).at(1)
-        num-text(t, str(calc.round(p, digits: 1)) + "%", size: 0.76em, weight: 500)
+        let prev = data.at(i - 1).at(1)
+        if prev == 0 { label(t, "—", size: 0.76em) } else {
+          num-text(t, str(calc.round(100 * v / prev, digits: 1)) + "%", size: 0.76em, weight: 500)
+        }
       },
     )).flatten(),
   ))
@@ -232,6 +244,7 @@
 #let slope(data, from: "Before", to: "After", title: none, note: none, highlight: none, unit: "", height: 120pt, frame: true) = context {
   let t = theme-state.get()
   let ed = is-editorial(t)
+  need(data, "slope")
   let all = data.map(d => (d.at(1), d.at(2))).flatten()
   let lo = calc.min(..all)
   let hi = calc.max(..all)
@@ -279,7 +292,7 @@
   panel(t, title: title, note: note, frame: frame, {
     grid(columns: (auto, 1fr), column-gutter: 12pt, row-gutter: 8pt, align: (left + horizon, left + horizon),
       ..rows.pos().map(((l, vals)) => {
-        let sum = vals.sum()
+        let sum = nz(vals.sum())
         (text(size: 0.86em, l),
          box(width: 100%, height: height, clip: true, radius: if ed { 0pt } else { 3pt },
           stack(dir: ltr, ..vals.enumerate().map(((i, v)) => box(width: 100% * v / sum, height: height, fill: colors.at(i),
@@ -328,7 +341,8 @@
   let ed = is-editorial(t)
   let c = ink(t)
   let tasks = tasks.pos()
-  let span = if span == auto { calc.max(..tasks.map(k => k.at(1) + k.at(2))) } else { span }
+  need(tasks, "gantt")
+  let span = nz(if span == auto { calc.max(..tasks.map(k => k.at(1) + k.at(2))) } else { span })
   let rh = 16pt
   panel(t, title: title, note: note, frame: frame, layout(size => {
     let lw = 86pt

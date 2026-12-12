@@ -127,3 +127,9 @@
   set par(leading: 0.5em)
   items.map(((c, l)) => box(swatch(t, c) + h(4pt) + label(t, l))).join(h(12pt))
 }
+
+// Guards for chart data: a safe divisor, a clear error for empty data, and
+// a single point doubled into a flat line so `n - 1` never divides by zero.
+#let nz(x) = if x == 0 { 1 } else { x }
+#let need(items, what) = assert(items.len() > 0, message: "fleuron: " + what + " needs at least one value")
+#let two-plus(values) = if values.len() == 1 { values * 2 } else { values }

@@ -5,7 +5,7 @@
   "instead": [
     {
       "name": "heatmap",
-      "why": "for an arbitrary row \u00d7 column grid"
+      "why": "for an arbitrary row × column grid"
     },
     {
       "name": "uptime",
@@ -24,6 +24,12 @@
       "type": "array | none",
       "default": "none",
       "description": "(week index, label) pairs for the top axis."
+    },
+    {
+      "name": "gap",
+      "type": "length",
+      "default": "2pt",
+      "description": "Space between cells."
     },
     {
       "name": "levels",
