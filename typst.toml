@@ -2,9 +2,10 @@
 name = "fleuron"
 version = "0.1.0"
 entrypoint = "lib.typ"
-authors = ["Achintya"]
+authors = ["Achintya <@Ciatel-Arlanta>"]
 license = "MIT"
-description = "Clean, readable components for Typst documents: callouts, cards, steps, timelines, stats and charts."
+description = "Add charts, callouts, cards and stats to your documents."
+homepage = "https://fleuron.achintyakj.tech"
 repository = "https://github.com/Ciatel-Arlanta/fleuron"
 keywords = ["components", "ui", "callout", "card", "timeline", "dashboard", "design"]
 categories = ["components", "visualization"]
